@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { CategoryLabel } from "./CategoryLabel";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import {Calendar, User} from "lucide-react";
 
 interface ArticleCardProps {
   slug: string;
@@ -52,23 +53,32 @@ export function ArticleCard({
 
   return (
     <Link to={`/artigo/${slug}`} className="group block">
-      <article>
-        <div className="aspect-[4/3] overflow-hidden bg-card">
+      <article className="flex flex-col h-full">
+        <div className="aspect-[4/3] overflow-hidden bg-card mb-4">
           <ImageWithFallback
             src={imageUrl}
             alt={title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
         </div>
-        <div className="mt-4">
-          <CategoryLabel category={category} />
-          <h3 className="mt-3 text-xl leading-tight group-hover:text-primary transition-colors">
-            {title}
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{excerpt}</p>
-          <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-            <span>{author}</span>
-            <span>•</span>
+
+        <CategoryLabel category={category} />
+
+        <h3 className="mt-3 text-lg leading-tight group-hover:text-primary transition-colors duration-300 line-clamp-3">
+          {title}
+        </h3>
+
+        <p className="mt-2 text-sm text-muted-foreground line-clamp-2 flex-1">
+          {excerpt}
+        </p>
+
+        <div className="mt-4 pt-3 border-t border-border/20 flex items-center gap-3 text-xs text-muted-foreground">
+          <div className="flex items-center gap-1">
+            <User className="h-3 w-3" />
+            <span className="line-clamp-1">{author}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Calendar className="h-3 w-3" />
             <time>{date}</time>
           </div>
         </div>

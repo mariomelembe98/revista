@@ -1,0 +1,77 @@
+/* Noto Serif - para títulos, subtítulos e destaques */
+/* Noto Sans - para textos e legendas */
+
+:root {
+  --font-serif: 'Noto Serif', serif;
+  --font-sans: 'Noto Sans', sans-serif;
+}
+
+/* Aplicar fontes ao corpo da página */
+body {
+  font-family: var(--font-sans);
+}
+
+/* Títulos - Noto Serif */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+/* Subtítulos - Noto Serif */
+.subtitle,
+.subheading {
+  font-family: var(--font-serif);
+}
+
+/* Destaques - Noto Serif */
+.highlight,
+.emphasis,
+strong,
+b {
+  font-family: var(--font-serif);
+}
+
+/* Textos normais - Noto Sans */
+p,
+span,
+a,
+li {
+  font-family: var(--font-sans);
+}
+
+/* Legendas - Noto Sans */
+.caption,
+.legend,
+.footnote,
+small {
+  font-family: var(--font-sans);
+}
+
+/* Ensure proper font weights */
+h1 {
+  font-weight: 700;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+h4 {
+  font-weight: 600;
+}
+
+/* Textos em negrito */
+strong,
+.bold {
+  font-weight: 600;
+}
+

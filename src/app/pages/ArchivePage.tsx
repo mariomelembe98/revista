@@ -1,5 +1,6 @@
-import { Search, Filter } from "lucide-react";
+import {Search, Filter, Archive} from "lucide-react";
 import { EditionCard } from "../components/EditionCard";
+import { AdSpace } from "../components/AdSpace";
 import { useState } from "react";
 
 export function ArchivePage() {
@@ -108,72 +109,84 @@ export function ArchivePage() {
 
   return (
     <div className="bg-background">
-      {/* Page Header */}
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-          <h1 className="text-4xl">Arquivo Histórico</h1>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+      {/* Page Header - Premium Archive */}
+      <section className="border-b border-border/50 bg-gradient-to-b from-muted/50 to-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+          <div className="inline-block mb-4">
+            <div className="flex items-center gap-2">
+              <Archive className="h-4 w-4 text-muted-foreground" />
+              <span className="text-xs uppercase tracking-widest text-muted-foreground font-medium">Preservação Digital</span>
+            </div>
+          </div>
+
+          <h1 className="text-5xl tracking-tight mb-6">Arquivo Histórico</h1>
+
+          <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
             Explore mais de 50 anos de história moçambicana através das páginas da Revista Tempo.
-            Um arquivo digital que preserva a memória do nosso jornalismo independente desde 1970.
+            Um arquivo digital que preserva a memória jornalística desde a independência até aos dias de hoje.
           </p>
         </div>
       </section>
 
-      {/* Search and Filters */}
-      <section className="border-b border-border bg-muted py-8">
+      {/* Search and Filters - Modern */}
+      <section className="border-b border-border/50 bg-card py-8 sticky top-0 z-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center">
+          <div className="flex flex-col gap-6">
+            {/* Search Bar */}
             <div className="flex-1">
               <div className="relative">
                 <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="text"
                   placeholder="Pesquisar por título, tema, ano ou número de edição..."
-                  className="w-full bg-card px-12 py-3 outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full bg-background px-12 py-3 outline-none focus:ring-2 focus:ring-primary rounded transition-all duration-300"
                 />
-                <Filter className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                <Filter className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
               </div>
             </div>
-          </div>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            <button
-              onClick={() => setSelectedDecade("todas")}
-              className={`px-4 py-2 text-sm transition-colors ${
-                selectedDecade === "todas"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-card hover:bg-secondary"
-              }`}
-            >
-              Todas as Décadas
-            </button>
-            {decades.map((decade) => (
+            {/* Decade Filter - Enhanced */}
+            <div className="flex flex-wrap gap-2">
               <button
-                key={decade}
-                onClick={() => setSelectedDecade(decade)}
-                className={`px-4 py-2 text-sm transition-colors ${
-                  selectedDecade === decade
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-card hover:bg-secondary"
+                onClick={() => setSelectedDecade("todas")}
+                className={`px-4 py-2 text-sm font-medium rounded transition-all duration-300 flex items-center gap-2 ${
+                  selectedDecade === "todas"
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "bg-background border border-border/30 hover:border-border hover:bg-muted"
                 }`}
               >
-                {decade}
+                <span>Todas as Décadas</span>
               </button>
-            ))}
+              {decades.map((decade) => (
+                <button
+                  key={decade}
+                  onClick={() => setSelectedDecade(decade)}
+                  className={`px-4 py-2 text-sm font-medium rounded transition-all duration-300 ${
+                    selectedDecade === decade
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "bg-background border border-border/30 hover:border-border hover:bg-muted"
+                  }`}
+                >
+                  {decade}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Collection */}
-      <section className="border-b border-border bg-accent/10 py-12">
+      {/* Featured Collection - Prestige Design */}
+      <section className="border-b border-border/50 bg-gradient-to-b from-background via-muted/10 to-background py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="h-1 w-12 bg-accent" />
-            <h2 className="text-2xl">Colecção em Destaque: Independência de Moçambique</h2>
+          <div className="flex items-center gap-4 mb-4">
+            <div className="h-1 w-12 bg-accent/60" />
+            <h2 className="text-2xl tracking-tight">Colecção Histórica em Destaque</h2>
           </div>
-          <p className="text-muted-foreground mb-6">
-            Edições históricas que documentam os primeiros anos da independência nacional (1975-1980)
+
+          <p className="text-muted-foreground mb-8 max-w-2xl">
+            Independência de Moçambique — Edições históricas que documentam os primeiros anos da independência nacional (1975-1980)
           </p>
+
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-5">
             {editions.slice(0, 5).map((edition) => (
               <EditionCard key={edition.id} {...edition} />
@@ -182,30 +195,54 @@ export function ArchivePage() {
         </div>
       </section>
 
-      {/* All Editions Grid */}
-      <section className="py-12">
+      {/* Ad Space between archive sections */}
+      <section className="bg-background py-8 border-b border-border/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-center justify-between">
-            <h2 className="text-2xl">Todas as Edições</h2>
-            <p className="text-sm text-muted-foreground">{editions.length} edições encontradas</p>
+          <AdSpace type="leaderboard" />
+        </div>
+      </section>
+
+      {/* All Editions Grid - Organized */}
+      <section className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl tracking-tight mb-2">Todas as Edições</h2>
+              <p className="text-sm text-muted-foreground">Navegue pelo arquivo completo</p>
+            </div>
+            <p className="text-sm text-muted-foreground bg-muted px-4 py-2 rounded">
+              {editions.length} edições disponíveis
+            </p>
           </div>
+
           <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {editions.map((edition) => (
               <EditionCard key={edition.id} {...edition} />
             ))}
           </div>
 
-          {/* Pagination */}
-          <div className="mt-12 flex items-center justify-center gap-2">
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors">
+          {/* Ad Space after several results */}
+          <div className="mt-16 py-8 border-y border-border/30">
+            <AdSpace type="leaderboard" />
+          </div>
+
+          {/* Pagination - Modern Style */}
+          <div className="mt-16 flex items-center justify-center gap-2">
+            <button className="px-4 py-2 bg-background border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm">
               Anterior
             </button>
-            <button className="px-4 py-2 bg-primary text-primary-foreground">1</button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors">2</button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors">3</button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors">...</button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors">12</button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors">
+            <button className="px-4 py-2 bg-primary text-primary-foreground rounded font-medium">1</button>
+            <button className="px-4 py-2 bg-background border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm">
+              2
+            </button>
+            <button className="px-4 py-2 bg-background border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm">
+              3
+            </button>
+            <span className="px-2 text-muted-foreground">…</span>
+            <button className="px-4 py-2 bg-background border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm">
+              12
+            </button>
+            <button className="px-4 py-2 bg-background border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm">
               Próxima
             </button>
           </div>

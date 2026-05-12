@@ -4,6 +4,19 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card mt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col items-center mb-12 border-b border-border pb-12">
+          <Link to="/">
+            <img 
+              src="https://revista.tempo.co.mz/wp-content/uploads/1_COR.png" 
+              alt="Revista Tempo" 
+              className="h-16 w-auto grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all"
+            />
+          </Link>
+          <p className="mt-4 text-sm text-muted-foreground text-center max-w-md">
+            Jornalismo independente e memória histórica de Moçambique. Fundada em 1970.
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div>
             <h3 className="mb-4 text-sm uppercase tracking-wider text-foreground">Sobre</h3>

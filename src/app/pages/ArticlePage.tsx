@@ -1,8 +1,9 @@
-import { Share2, Facebook, Twitter, Linkedin } from "lucide-react";
+import {Share2, Facebook, Twitter, Linkedin, Clock, Bookmark} from "lucide-react";
 import { CategoryLabel } from "../components/CategoryLabel";
 import { ArticleCard } from "../components/ArticleCard";
 import { NewsletterBlock } from "../components/NewsletterBlock";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { AdSpace } from "../components/AdSpace";
 
 export function ArticlePage() {
   const relatedArticles = [
@@ -36,39 +37,70 @@ export function ArticlePage() {
   ];
 
   return (
-    <div className="bg-background">
-      {/* Article Header */}
-      <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-6">
+    <div className="bg-background lg:flex lg:justify-center">
+      <div className="flex-1 max-w-7xl lg:grid lg:grid-cols-12 lg:gap-8">
+        {/* Main Content Column */}
+        <div className="lg:col-span-8 border-r border-border/10">
+          {/* Article Header - Editorial Premium */}
+          <article className="px-4 sm:px-6 lg:px-8 py-16">
+        {/* Pre-title */}
+        <div className="mb-6 flex items-center gap-2">
           <CategoryLabel category="Economia" variant="primary" />
+          <span className="text-xs text-muted-foreground">•</span>
+          <span className="text-xs text-muted-foreground">5 de Maio de 2026</span>
         </div>
 
-        <h1 className="text-5xl leading-tight">
-          Moçambique Registra Crescimento Económico Acima das Expectativas
+        {/* Main Title */}
+        <h1 className="text-5xl sm:text-6xl leading-tight tracking-tight font-serif mb-6">
+          Moçambique Regista Crescimento Económico Acima das Expectativas
         </h1>
 
-        <p className="mt-6 text-xl text-muted-foreground leading-relaxed">
+        {/* Subtitle/Lead Paragraph */}
+        <p className="text-xl text-muted-foreground leading-relaxed mb-8 font-light max-w-2xl">
           Economia moçambicana surpreende analistas com crescimento de 5.2% no primeiro trimestre,
           impulsionada por exportações e investimento estrangeiro direto em sectores estratégicos.
         </p>
 
-        <div className="mt-8 flex items-center gap-6 border-b border-t border-border py-6">
-          <div className="flex-1">
-            <p className="text-sm">Por <span className="text-primary">Marta Nhachungue</span></p>
-            <time className="mt-1 block text-sm text-muted-foreground">5 de Maio de 2026</time>
+        {/* Article Meta - Enhanced */}
+        <div className="flex flex-col gap-6 sm:gap-8 py-8 border-t border-b border-border/30">
+          <div className="flex items-center gap-4 text-sm">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-muted" />
+              <div>
+                <p className="font-medium text-foreground">Marta Nhachungue</p>
+                <p className="text-xs text-muted-foreground">Jornalista Sénior</p>
+              </div>
+            </div>
+            <div className="ml-auto flex items-center gap-6">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Clock className="h-4 w-4" />
+                <span>Leitura: 8 min</span>
+              </div>
+            </div>
           </div>
-          <div className="flex gap-2">
-            <button className="flex h-10 w-10 items-center justify-center hover:bg-secondary transition-colors">
-              <Share2 className="h-5 w-5" />
-            </button>
-            <button className="flex h-10 w-10 items-center justify-center hover:bg-secondary transition-colors">
-              <Facebook className="h-5 w-5" />
-            </button>
-            <button className="flex h-10 w-10 items-center justify-center hover:bg-secondary transition-colors">
-              <Twitter className="h-5 w-5" />
-            </button>
-            <button className="flex h-10 w-10 items-center justify-center hover:bg-secondary transition-colors">
-              <Linkedin className="h-5 w-5" />
+
+          {/* Share & Actions */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-sm">
+              <span className="text-muted-foreground">Partilhar:</span>
+              <div className="flex gap-2">
+                <button className="p-2 hover:bg-secondary rounded transition-colors duration-300" title="Partilhar">
+                  <Share2 className="h-4 w-4" />
+                </button>
+                <button className="p-2 hover:bg-secondary rounded transition-colors duration-300" title="Facebook">
+                  <Facebook className="h-4 w-4" />
+                </button>
+                <button className="p-2 hover:bg-secondary rounded transition-colors duration-300" title="Twitter">
+                  <Twitter className="h-4 w-4" />
+                </button>
+                <button className="p-2 hover:bg-secondary rounded transition-colors duration-300" title="LinkedIn">
+                  <Linkedin className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+            <button className="flex items-center gap-2 px-4 py-2 hover:bg-secondary rounded transition-colors duration-300">
+              <Bookmark className="h-4 w-4" />
+              <span className="text-sm">Guardar</span>
             </button>
           </div>
         </div>
@@ -78,11 +110,16 @@ export function ArticlePage() {
           <ImageWithFallback
             src="https://images.unsplash.com/photo-1653558537727-e6d38b2ceecb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200"
             alt="Crescimento económico em Moçambique"
-            className="w-full"
+            className="w-full mb-4"
           />
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground italic">
             Mercado de Maputo: economia moçambicana mostra sinais de recuperação robusta
           </p>
+        </div>
+
+        {/* Ad Space After Intro */}
+        <div className="my-12 border-y border-border/30 py-8">
+          <AdSpace type="leaderboard" />
         </div>
 
         {/* Article Body */}
@@ -101,10 +138,12 @@ export function ArticlePage() {
             manteve forte procura no mercado internacional.
           </p>
 
-          <blockquote className="my-8 border-l-4 border-primary bg-muted pl-6 pr-4 py-4 italic text-xl">
-            "Estes números demonstram que as reformas estruturais implementadas nos últimos anos
-            estão a dar frutos. Moçambique está no caminho certo para se tornar uma economia
-            regional de referência."
+          <blockquote className="my-8 border-l-4 border-primary bg-muted pl-6 pr-4 py-4 italic text-xl not-prose">
+            <p className="m-0">
+              "Estes números demonstram que as reformas estruturais implementadas nos últimos anos
+              estão a dar frutos. Moçambique está no caminho certo para se tornar uma economia
+              regional de referência."
+            </p>
           </blockquote>
 
           <p>
@@ -141,12 +180,20 @@ export function ArticlePage() {
             fundamentos económicos do país.
           </p>
         </div>
+
+        {/* Ad Space Mid-article */}
+        <div className="my-12">
+          <AdSpace type="in-feed" />
+        </div>
       </article>
 
-      {/* Related Articles */}
-      <section className="border-t border-border bg-muted py-16">
+      {/* Related Articles Section */}
+      <section className="border-t border-border/50 bg-muted/30 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-2xl">Artigos Relacionados</h2>
+          <div className="mb-12">
+            <h2 className="text-3xl mb-2">Artigos Relacionados</h2>
+            <p className="text-muted-foreground">Conteúdo relacionado nesta temática</p>
+          </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {relatedArticles.map((article) => (
               <ArticleCard key={article.slug} {...article} />
@@ -158,5 +205,7 @@ export function ArticlePage() {
       {/* Newsletter */}
       <NewsletterBlock />
     </div>
+  </div>
+</div>
   );
 }

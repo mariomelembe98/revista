@@ -4,6 +4,8 @@ import { NewsletterBlock } from "../components/NewsletterBlock";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { ArticleCard } from "../components/ArticleCard";
 import { EditionCard } from "../components/EditionCard";
+import { AdSpace } from "../components/AdSpace";
+import {ArrowRight} from "lucide-react";
 
 export function HomePage() {
   const mainFeatured = {
@@ -204,6 +206,13 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Ad Space Below Hero */}
+      <section className="bg-background py-8 border-b border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AdSpace type="leaderboard" />
+        </div>
+      </section>
+
       {/* Novas Edições Section */}
       <section className="border-b border-border bg-muted py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -258,28 +267,41 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Historical Archive Highlight */}
-      <section className="bg-muted py-16">
+      {/* Historical Archive Highlight - Prestigious Design */}
+      <section className="bg-gradient-to-b from-background to-muted/30 py-20 border-b border-border/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 text-center">
-            <h2 className="text-3xl">Arquivo Histórico</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Mais de 50 anos de jornalismo moçambicano preservado digitalmente
+          <div className="mb-14 text-center">
+            <div className="inline-block mb-4">
+              <span className="text-xs uppercase tracking-widest text-muted-foreground font-medium">Preservação Digital</span>
+            </div>
+            <h2 className="text-4xl tracking-tight">Arquivo Histórico</h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              Mais de 50 anos de jornalismo moçambicano preservado digitalmente, desde a independência até aos dias de hoje.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {archiveEditions.map((edition) => (
               <EditionCard key={edition.id} {...edition} />
             ))}
           </div>
-          <div className="mt-8 text-center">
-            <a
-              href="/arquivo"
-              className="inline-block bg-primary px-8 py-3 text-primary-foreground hover:bg-primary/90 transition-colors"
+
+          <div className="mt-12 text-center">
+            <Link
+              to="/arquivo"
+              className="inline-flex items-center gap-3 bg-primary px-8 py-3 text-primary-foreground hover:bg-primary/90 transition-all duration-300 hover:gap-4"
             >
-              Explorar Todo o Arquivo
-            </a>
+              <span>Explorar Todo o Arquivo</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Ad Space Between News Sections */}
+      <section className="bg-background py-12 border-b border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AdSpace type="leaderboard" />
         </div>
       </section>
 

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Search, Filter, FileText, BookOpen, File } from "lucide-react";
+import {Search, Filter, FileText, BookOpen, File, ArrowRight, Calendar, User} from "lucide-react";
 import { Link } from "react-router";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { AdSpace } from "../components/AdSpace";
 
 type TabType = "todos" | "artigos" | "edicoes" | "paginas";
 
@@ -99,85 +100,95 @@ export function SearchPage() {
 
   return (
     <div className="bg-background min-h-screen">
-      {/* Search Header */}
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-          <div className="relative">
+      {/* Search Header - Modern */}
+      <section className="border-b border-border/50 bg-gradient-to-b from-muted/50 to-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+          <div className="flex items-center gap-3 mb-6">
+            <Search className="h-5 w-5 text-muted-foreground" />
+            <span className="text-xs uppercase tracking-widest text-muted-foreground font-medium">Pesquisa Avançada</span>
+          </div>
+
+          <div className="relative mb-4">
             <Search className="absolute left-4 top-1/2 h-6 w-6 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Pesquisar artigos, edições ou temas..."
-              className="w-full bg-background px-14 py-4 text-lg outline-none focus:ring-2 focus:ring-primary"
+              className="w-full bg-card px-14 py-4 text-lg outline-none focus:ring-2 focus:ring-primary rounded transition-all duration-300"
             />
-            <button className="absolute right-4 top-1/2 -translate-y-1/2 bg-primary px-6 py-2 text-sm text-primary-foreground hover:bg-primary/90">
-              Pesquisar
+            <button className="absolute right-4 top-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-6 py-2 text-sm hover:bg-primary/90 rounded transition-all duration-300 flex items-center gap-2 group">
+              <span>Pesquisar</span>
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
+
+          <p className="text-sm text-muted-foreground">
+            {filteredResults.length} resultados para "<span className="font-medium text-foreground">{searchQuery}</span>"
+          </p>
         </div>
       </section>
 
-      {/* Tabs and Filters */}
-      <section className="border-b border-border bg-muted">
+      {/* Tabs and Filters - Sticky */}
+      <section className="border-b border-border/50 bg-card sticky top-0 z-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="flex gap-1">
               <button
                 onClick={() => setActiveTab("todos")}
-                className={`px-6 py-4 text-sm transition-colors ${
+                className={`px-6 py-4 text-sm font-medium transition-all duration-300 border-b-2 ${
                   activeTab === "todos"
-                    ? "border-b-2 border-primary bg-background text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Todos ({allResults.length})
+                Todos <span className="ml-2 text-xs bg-muted px-2 py-1 rounded-full">{allResults.length}</span>
               </button>
               <button
                 onClick={() => setActiveTab("artigos")}
-                className={`px-6 py-4 text-sm transition-colors ${
+                className={`px-6 py-4 text-sm font-medium transition-all duration-300 border-b-2 ${
                   activeTab === "artigos"
-                    ? "border-b-2 border-primary bg-background text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Artigos ({articleResults.length})
+                Artigos <span className="ml-2 text-xs bg-muted px-2 py-1 rounded-full">{articleResults.length}</span>
               </button>
               <button
                 onClick={() => setActiveTab("edicoes")}
-                className={`px-6 py-4 text-sm transition-colors ${
+                className={`px-6 py-4 text-sm font-medium transition-all duration-300 border-b-2 ${
                   activeTab === "edicoes"
-                    ? "border-b-2 border-primary bg-background text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Edições ({editionResults.length})
+                Edições <span className="ml-2 text-xs bg-muted px-2 py-1 rounded-full">{editionResults.length}</span>
               </button>
               <button
                 onClick={() => setActiveTab("paginas")}
-                className={`px-6 py-4 text-sm transition-colors ${
+                className={`px-6 py-4 text-sm font-medium transition-all duration-300 border-b-2 ${
                   activeTab === "paginas"
-                    ? "border-b-2 border-primary bg-background text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Páginas Digitalizadas ({pageResults.length})
+                Páginas <span className="ml-2 text-xs bg-muted px-2 py-1 rounded-full">{pageResults.length}</span>
               </button>
             </div>
 
-            <button className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-secondary transition-colors">
+            <button className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-muted rounded transition-colors duration-300">
               <Filter className="h-4 w-4" />
-              Filtros
+              Filtros Avançados
             </button>
           </div>
         </div>
       </section>
 
       {/* Filters Bar */}
-      <section className="border-b border-border bg-card py-4">
+      <section className="border-b border-border/30 bg-muted/30 py-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-3">
-            <select className="px-4 py-2 text-sm bg-background border border-border outline-none focus:ring-2 focus:ring-primary">
+            <select className="px-4 py-2 text-sm bg-card border border-border/30 rounded outline-none focus:ring-2 focus:ring-primary transition-all">
               <option>Todas as Categorias</option>
               <option>Política</option>
               <option>Economia</option>
@@ -185,7 +196,7 @@ export function SearchPage() {
               <option>Sociedade</option>
               <option>Desporto</option>
             </select>
-            <select className="px-4 py-2 text-sm bg-background border border-border outline-none focus:ring-2 focus:ring-primary">
+            <select className="px-4 py-2 text-sm bg-card border border-border/30 rounded outline-none focus:ring-2 focus:ring-primary transition-all">
               <option>Todas as Datas</option>
               <option>Última Semana</option>
               <option>Último Mês</option>
@@ -197,157 +208,168 @@ export function SearchPage() {
               <option>2010s</option>
               <option>2020s</option>
             </select>
-            <select className="px-4 py-2 text-sm bg-background border border-border outline-none focus:ring-2 focus:ring-primary">
+            <select className="px-4 py-2 text-sm bg-card border border-border/30 rounded outline-none focus:ring-2 focus:ring-primary transition-all">
               <option>Todos os Autores</option>
             </select>
           </div>
         </div>
       </section>
 
-      {/* Results */}
-      <section className="py-8">
+      {/* Results Section */}
+      <section className="py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-6 text-sm text-muted-foreground">
-            {filteredResults.length} resultados para "{searchQuery}"
-          </p>
-
-          <div className="space-y-6">
-            {filteredResults.map((result, index) => {
-              if (result.type === "artigo") {
+          <div className="space-y-4">
+            {filteredResults.length > 0 ? (
+              filteredResults.map((result, index) => {
+                const isThird = index === 2;
                 return (
-                  <Link
-                    key={index}
-                    to={`/artigo/${result.slug}`}
-                    className="flex gap-6 border-b border-border pb-6 hover:bg-muted/50 transition-colors p-4 -m-4"
-                  >
-                    <div className="shrink-0">
-                      <ImageWithFallback
-                        src={result.imageUrl}
-                        alt={result.title}
-                        className="h-24 w-24 object-cover"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <div className="mb-2 flex items-center gap-2">
-                        <FileText className="h-4 w-4 text-muted-foreground" />
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground">
-                          Artigo
-                        </span>
-                        <span className="text-xs text-muted-foreground">•</span>
-                        <span className="text-xs text-primary">{result.category}</span>
-                      </div>
-                      <h3 className="text-lg hover:text-primary transition-colors">
-                        {result.title}
-                      </h3>
-                      <p
-                        className="mt-2 text-sm text-muted-foreground"
-                        dangerouslySetInnerHTML={{ __html: result.excerpt }}
-                      />
-                      <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-                        <span>{result.author}</span>
-                        <span>•</span>
-                        <time>{result.date}</time>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              }
+                  <div key={index}>
+                    {result.type === "artigo" && (
+                      <Link
+                        to={`/artigo/${result.slug}`}
+                        className="group flex gap-6 border-b border-border/20 pb-6 hover:bg-muted/40 transition-all duration-300 px-4 py-3 -mx-4 rounded"
+                      >
+                        <div className="shrink-0">
+                          <ImageWithFallback
+                            src={result.imageUrl}
+                            alt={result.title}
+                            className="h-28 w-28 object-cover rounded shadow-sm group-hover:shadow-md transition-shadow"
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <div className="mb-2 flex items-center gap-2">
+                            <FileText className="h-4 w-4 text-muted-foreground" />
+                            <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
+                              Artigo
+                            </span>
+                            <span className="text-xs text-muted-foreground">•</span>
+                            <span className="text-xs text-primary font-medium">{result.category}</span>
+                          </div>
+                          <h3 className="text-lg font-medium leading-tight group-hover:text-primary transition-colors duration-300 mb-2">
+                            {result.title}
+                          </h3>
+                          <p
+                            className="text-sm text-muted-foreground line-clamp-2 mb-3"
+                            dangerouslySetInnerHTML={{ __html: result.excerpt }}
+                          />
+                          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                            <div className="flex items-center gap-1">
+                              <User className="h-3 w-3" />
+                              <span>{result.author}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Calendar className="h-3 w-3" />
+                              <time>{result.date}</time>
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    )}
 
-              if (result.type === "edicao") {
-                return (
-                  <Link
-                    key={index}
-                    to={`/edicao/${result.id}`}
-                    className="flex gap-6 border-b border-border pb-6 hover:bg-muted/50 transition-colors p-4 -m-4"
-                  >
-                    <div className="shrink-0">
-                      <ImageWithFallback
-                        src={result.coverUrl}
-                        alt={result.title}
-                        className="h-32 w-24 object-cover shadow-md"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <div className="mb-2 flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-muted-foreground" />
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground">
-                          Edição
-                        </span>
-                        <span className="text-xs text-muted-foreground">•</span>
-                        <span className="text-xs text-muted-foreground">Nº {result.issueNumber}</span>
-                      </div>
-                      <h3 className="text-lg hover:text-primary transition-colors">
-                        {result.title}
-                      </h3>
-                      <p
-                        className="mt-2 text-sm text-muted-foreground"
-                        dangerouslySetInnerHTML={{ __html: result.excerpt }}
-                      />
-                      <div className="mt-3 text-xs text-muted-foreground">
-                        <time>{result.date}</time>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              }
+                    {result.type === "edicao" && (
+                      <Link
+                        to={`/edicao/${result.id}`}
+                        className="group flex gap-6 border-b border-border/20 pb-6 hover:bg-muted/40 transition-all duration-300 px-4 py-3 -mx-4 rounded"
+                      >
+                        <div className="shrink-0">
+                          <ImageWithFallback
+                            src={result.coverUrl}
+                            alt={result.title}
+                            className="h-36 w-28 object-cover rounded shadow-sm group-hover:shadow-md transition-shadow"
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <div className="mb-2 flex items-center gap-2">
+                            <BookOpen className="h-4 w-4 text-muted-foreground" />
+                            <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
+                              Edição Histórica
+                            </span>
+                            <span className="text-xs text-muted-foreground">•</span>
+                            <span className="text-xs text-muted-foreground font-medium">Nº {result.issueNumber}</span>
+                          </div>
+                          <h3 className="text-lg font-medium leading-tight group-hover:text-primary transition-colors duration-300 mb-2">
+                            {result.title}
+                          </h3>
+                          <p
+                            className="text-sm text-muted-foreground line-clamp-2 mb-3"
+                            dangerouslySetInnerHTML={{ __html: result.excerpt }}
+                          />
+                          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <Calendar className="h-3 w-3" />
+                            <time>{result.date}</time>
+                          </div>
+                        </div>
+                      </Link>
+                    )}
 
-              if (result.type === "pagina") {
-                return (
-                  <Link
-                    key={index}
-                    to={`/leitor/${result.editionId}?page=${result.pageNumber}`}
-                    className="flex gap-6 border-b border-border pb-6 hover:bg-muted/50 transition-colors p-4 -m-4"
-                  >
-                    <div className="shrink-0">
-                      <ImageWithFallback
-                        src={result.coverUrl}
-                        alt={result.title}
-                        className="h-32 w-24 object-cover shadow-md"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <div className="mb-2 flex items-center gap-2">
-                        <File className="h-4 w-4 text-muted-foreground" />
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground">
-                          Página Digitalizada
-                        </span>
-                        <span className="text-xs text-muted-foreground">•</span>
-                        <span className="text-xs text-muted-foreground">
-                          Página {result.pageNumber}
-                        </span>
-                      </div>
-                      <h3 className="text-lg hover:text-primary transition-colors">
-                        {result.title}
-                      </h3>
-                      <p
-                        className="mt-2 text-sm text-muted-foreground"
-                        dangerouslySetInnerHTML={{ __html: result.excerpt }}
-                      />
-                    </div>
-                  </Link>
-                );
-              }
+                    {result.type === "pagina" && (
+                      <Link
+                        to={`/leitor/${result.editionId}?page=${result.pageNumber}`}
+                        className="group flex gap-6 border-b border-border/20 pb-6 hover:bg-muted/40 transition-all duration-300 px-4 py-3 -mx-4 rounded"
+                      >
+                        <div className="shrink-0">
+                          <ImageWithFallback
+                            src={result.coverUrl}
+                            alt={result.title}
+                            className="h-36 w-28 object-cover rounded shadow-sm group-hover:shadow-md transition-shadow"
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <div className="mb-2 flex items-center gap-2">
+                            <File className="h-4 w-4 text-muted-foreground" />
+                            <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
+                              Página Digitalizada
+                            </span>
+                            <span className="text-xs text-muted-foreground">•</span>
+                            <span className="text-xs text-muted-foreground font-medium">
+                              Página {result.pageNumber}
+                            </span>
+                          </div>
+                          <h3 className="text-lg font-medium leading-tight group-hover:text-primary transition-colors duration-300 mb-2">
+                            {result.title}
+                          </h3>
+                          <p
+                            className="text-sm text-muted-foreground line-clamp-2"
+                            dangerouslySetInnerHTML={{ __html: result.excerpt }}
+                          />
+                        </div>
+                      </Link>
+                    )}
 
-              return null;
-            })}
+                    {isThird && (
+                      <div className="my-8 py-6 border-y border-border/10">
+                        <AdSpace type="in-feed" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            ) : (
+              <div className="py-12 text-center">
+                <p className="text-lg text-muted-foreground">Nenhum resultado encontrado</p>
+                <p className="text-sm text-muted-foreground mt-2">Tente com termos de pesquisa diferentes</p>
+              </div>
+            )}
           </div>
 
           {/* Pagination */}
-          <div className="mt-12 flex items-center justify-center gap-2">
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors border border-border">
-              Anterior
-            </button>
-            <button className="px-4 py-2 bg-primary text-primary-foreground">1</button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors border border-border">
-              2
-            </button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors border border-border">
-              3
-            </button>
-            <button className="px-4 py-2 bg-card hover:bg-secondary transition-colors border border-border">
-              Próxima
-            </button>
-          </div>
+          {filteredResults.length > 0 && (
+            <div className="mt-16 flex items-center justify-center gap-2">
+              <button className="px-4 py-2 bg-card border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm font-medium">
+                Anterior
+              </button>
+              <button className="px-4 py-2 bg-primary text-primary-foreground rounded font-medium">1</button>
+              <button className="px-4 py-2 bg-card border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm font-medium">
+                2
+              </button>
+              <button className="px-4 py-2 bg-card border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm font-medium">
+                3
+              </button>
+              <button className="px-4 py-2 bg-card border border-border/30 hover:bg-muted rounded transition-all duration-300 text-sm font-medium">
+                Próxima
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </div>

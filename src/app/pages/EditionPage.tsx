@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { BookOpen, Download, Calendar, Hash, Tag } from "lucide-react";
+import {BookOpen, Download, Calendar, Hash, Tag, ArrowRight, Share2} from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { EditionCard } from "../components/EditionCard";
 
@@ -63,68 +63,83 @@ export function EditionPage() {
 
   return (
     <div className="bg-background">
-      {/* Edition Header */}
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-            {/* Cover Image */}
-            <div className="flex justify-center">
-              <div className="w-full max-w-md">
-                <div className="aspect-[3/4] overflow-hidden bg-muted shadow-2xl">
-                  <ImageWithFallback
-                    src={edition.coverUrl}
-                    alt={`Revista Tempo - Edição ${edition.issueNumber}`}
-                    className="h-full w-full object-cover"
-                  />
+      {/* Edition Header - Collectible Design */}
+      <section className="border-b border-border/50 bg-gradient-to-b from-muted/50 to-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
+            {/* Cover Image - Featured */}
+            <div className="lg:col-span-1">
+              <div className="flex justify-center lg:justify-start">
+                <div className="w-full max-w-xs">
+                  <div className="aspect-[3/4] overflow-hidden bg-muted shadow-2xl rounded-sm hover:shadow-3xl transition-shadow duration-500">
+                    <ImageWithFallback
+                      src={edition.coverUrl}
+                      alt={`Revista Tempo - Edição ${edition.issueNumber}`}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <p className="mt-4 text-xs text-muted-foreground text-center uppercase tracking-widest">
+                    Edição Histórica • {edition.date}
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Edition Details */}
-            <div className="flex flex-col justify-center">
-              <div className="mb-6">
-                <span className="inline-block bg-primary px-3 py-1 text-xs uppercase tracking-wider text-primary-foreground">
-                  Edição Histórica
+            {/* Edition Details - Premium Info */}
+            <div className="lg:col-span-2 flex flex-col justify-center">
+              <div className="mb-6 inline-flex w-fit">
+                <span className="inline-block bg-primary/10 border border-primary/30 px-4 py-2 text-xs uppercase tracking-wider text-primary font-medium rounded-full">
+                  Arquivo Digitalizado
                 </span>
               </div>
 
-              <h1 className="text-4xl leading-tight">{edition.title}</h1>
+              <h1 className="text-5xl leading-tight tracking-tight mb-4">{edition.title}</h1>
 
-              <div className="mt-6 flex flex-col gap-3 text-sm">
-                <div className="flex items-center gap-3">
-                  <Hash className="h-5 w-5 text-muted-foreground" />
-                  <span className="text-muted-foreground">Edição Nº</span>
-                  <span>{edition.issueNumber}</span>
+              {/* Metadata with Icons */}
+              <div className="mb-8 space-y-4">
+                <div className="flex items-center gap-4">
+                  <Hash className="h-5 w-5 text-primary/60" />
+                  <div>
+                    <p className="text-xs text-muted-foreground uppercase tracking-widest">Número da Edição</p>
+                    <p className="text-lg font-medium">{edition.issueNumber}</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Calendar className="h-5 w-5 text-muted-foreground" />
-                  <span className="text-muted-foreground">Publicação</span>
-                  <span>{edition.fullDate}</span>
+                <div className="flex items-center gap-4">
+                  <Calendar className="h-5 w-5 text-primary/60" />
+                  <div>
+                    <p className="text-xs text-muted-foreground uppercase tracking-widest">Data de Publicação</p>
+                    <p className="text-lg font-medium">{edition.fullDate}</p>
+                  </div>
                 </div>
               </div>
 
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              <p className="text-lg leading-relaxed text-muted-foreground mb-8">
                 {edition.description}
               </p>
 
-              {/* Action Buttons */}
-              <div className="mt-8 flex gap-4">
+              {/* Action Buttons - Enhanced */}
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link
                   to="/leitor/1992-11"
-                  className="flex items-center gap-2 bg-primary px-6 py-3 text-primary-foreground hover:bg-primary/90 transition-colors"
+                  className="flex items-center justify-center gap-3 bg-primary px-8 py-3 text-primary-foreground hover:bg-primary/90 transition-all duration-300 rounded font-medium group"
                 >
                   <BookOpen className="h-5 w-5" />
                   Ler Online
+                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <button className="flex items-center gap-2 border border-border px-6 py-3 hover:bg-secondary transition-colors">
+                <button className="flex items-center justify-center gap-3 border-2 border-border px-8 py-3 hover:bg-muted transition-all duration-300 rounded font-medium group">
                   <Download className="h-5 w-5" />
                   Descarregar PDF
+                  <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">(12.5 MB)</span>
+                </button>
+                <button className="flex items-center justify-center gap-2 border border-border/30 px-4 py-3 hover:bg-muted transition-colors duration-300 rounded">
+                  <Share2 className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Topics */}
-              <div className="mt-8">
-                <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
+              {/* Topics/Tags */}
+              <div>
+                <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
                   <Tag className="h-4 w-4" />
                   <span>Temas Principais</span>
                 </div>
@@ -132,7 +147,7 @@ export function EditionPage() {
                   {topics.map((topic) => (
                     <span
                       key={topic}
-                      className="bg-secondary px-3 py-1 text-xs text-secondary-foreground"
+                      className="bg-secondary text-secondary-foreground px-3 py-1 text-xs rounded hover:bg-secondary/80 transition-colors duration-300 cursor-pointer"
                     >
                       {topic}
                     </span>
@@ -144,64 +159,66 @@ export function EditionPage() {
         </div>
       </section>
 
-      {/* Table of Contents */}
-      <section className="border-b border-border py-12">
+      {/* Table of Contents - Editorial Style */}
+      <section className="border-b border-border/50 py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-2xl">Índice</h2>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <h2 className="mb-2 text-2xl tracking-tight">Índice</h2>
+          <p className="text-muted-foreground mb-8">Conteúdo desta edição</p>
+
+          <div className="grid grid-cols-1 gap-1 md:grid-cols-2">
             {tableOfContents.map((item, index) => (
               <div
                 key={index}
-                className="flex items-baseline justify-between border-b border-border pb-3 hover:border-primary transition-colors cursor-pointer"
+                className="flex items-baseline justify-between gap-4 py-3 px-4 hover:bg-muted/50 rounded transition-colors duration-300 cursor-pointer group"
               >
-                <span className="flex-1">{item.title}</span>
-                <span className="ml-4 text-sm text-muted-foreground">pág. {item.page}</span>
+                <span className="flex-1 group-hover:text-primary transition-colors duration-300">{item.title}</span>
+                <span className="text-sm text-muted-foreground shrink-0">pág. {item.page}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Metadata */}
-      <section className="border-b border-border bg-muted py-12">
+      {/* Technical Metadata */}
+      <section className="border-b border-border/50 bg-muted/30 py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-2xl">Informação Técnica</h2>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div>
-              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground">
-                Edição
+          <h2 className="mb-8 text-2xl tracking-tight">Informação Técnica</h2>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="bg-background px-6 py-4 rounded border border-border/30">
+              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground font-medium">
+                Número da Edição
               </h3>
-              <p>Nº {edition.issueNumber}</p>
+              <p className="text-lg font-medium">Nº {edition.issueNumber}</p>
             </div>
-            <div>
-              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground">
+            <div className="bg-background px-6 py-4 rounded border border-border/30">
+              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground font-medium">
                 Data de Publicação
               </h3>
-              <p>{edition.fullDate}</p>
+              <p className="text-lg font-medium">{edition.fullDate}</p>
             </div>
-            <div>
-              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground">
+            <div className="bg-background px-6 py-4 rounded border border-border/30">
+              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground font-medium">
                 Páginas
               </h3>
-              <p>64 páginas</p>
+              <p className="text-lg font-medium">64 páginas</p>
             </div>
-            <div>
-              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground">
+            <div className="bg-background px-6 py-4 rounded border border-border/30">
+              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground font-medium">
                 Formato Digital
               </h3>
-              <p>PDF (12.5 MB)</p>
+              <p className="text-lg font-medium">PDF (12.5 MB)</p>
             </div>
-            <div>
-              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground">
+            <div className="bg-background px-6 py-4 rounded border border-border/30">
+              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground font-medium">
                 Digitalização
               </h3>
-              <p>Março 2024</p>
+              <p className="text-lg font-medium">Março 2024</p>
             </div>
-            <div>
-              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground">
+            <div className="bg-background px-6 py-4 rounded border border-border/30">
+              <h3 className="mb-2 text-sm uppercase tracking-wider text-muted-foreground font-medium">
                 Qualidade
               </h3>
-              <p>Alta resolução (300 DPI)</p>
+              <p className="text-lg font-medium">Alta resolução (300 DPI)</p>
             </div>
           </div>
         </div>
@@ -210,7 +227,11 @@ export function EditionPage() {
       {/* Related Editions */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-2xl">Edições Relacionadas</h2>
+          <div className="mb-12">
+            <h2 className="text-2xl tracking-tight mb-2">Edições Relacionadas</h2>
+            <p className="text-muted-foreground">Outras edições do mesmo período histórico</p>
+          </div>
+
           <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-4">
             {relatedEditions.map((relatedEdition) => (
               <EditionCard key={relatedEdition.id} {...relatedEdition} />
